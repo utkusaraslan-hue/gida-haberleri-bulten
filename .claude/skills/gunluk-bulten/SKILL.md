@@ -231,30 +231,13 @@ forumları" olarak geçer). Alt bilgi (GitHub linki, "Hazırlayan") YOK.
 gör). Kullanıcıya PDF yolunu ve kısa özet (kaç haber, TÜRİB/TMO satır sayısı,
 hangi kaynaklarda sorun oldu, kaç ürün anomali olarak filtrelendi) bildir.
 
-### 5. Canlıya yayınla (AYRI bir repo — ATLAMA)
+### 5. Siteye yayın YOK
 
-PDF'i üretmek ve `gida-haberleri` reposuna push etmek YETMEZ. Sarıaslan
-Ticaret'in canlı sitesi (`sariaslanticaret.com`) PDF'i AYRI bir git
-reposundan (`website/web`, GitHub: `utkusaraslan-hue/sariaslan-ticaret`)
-serviyor. Bu adım atlanırsa kullanıcı canlıda eski bülteni görmeye devam
-eder — 26-09-2026'da tam olarak bu yaşandı (bkz. memory:
-`gida_bulten_canli_yayin_akisi`).
-
-```bash
-cd ../website/web
-python3 scripts/refresh_gida_bultenleri.py
-git add public/bultenler/*.pdf src/data/bultenler.ts
-git commit -m "Günlük bülteni güncelle"
-git push
-```
-
-`refresh_gida_bultenleri.py`, `gida-haberleri/`'deki EN GÜNCEL tarihli PDF'i
-bulup `website/web/public/bultenler/<tarih>.pdf`'e kopyalar ve
-`src/data/bultenler.ts`'i günceller (eski PDF'leri otomatik siler). Vercel bu
-push'u GitHub entegrasyonuyla görüp otomatik deploy eder — birkaç dakika
-sürer. Kullanıcı "canlıda eski görünüyor" derse ilk kontrol: iki dosyanın
-checksum'ı eşleşiyor mu (`shasum gida-haberleri/<tarih>/gunluk_gida_ozet_<tarih>.pdf
-website/web/public/bultenler/<tarih>.pdf`).
+2026-12-13 itibarıyla bülten `sariaslanticaret.com`'da yayınlanmıyor: site
+"Sariaslan Trade" olarak İngilizce yeniden yapıldı ve Market Brief (/blog)
+bölümü kullanıcının isteğiyle tamamen kaldırıldı (`refresh_gida_bultenleri.py`
+dahil site script'leri silindi). Bülten yalnızca `gida-haberleri` reposunda
+üretilir ve push edilir; `website/web`'e dokunma.
 
 ## Ham veriyi koru — rm -rf ile SİLME
 
